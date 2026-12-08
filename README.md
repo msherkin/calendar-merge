@@ -38,8 +38,10 @@ Actions tab → Merge calendars → Run workflow (otherwise it updates within
 the hour).
 
 **Add a new group.** Make a new file such as `sports_calendars.txt`, add a
-secret named `SPORTS_CALENDARS` with its contents, and run the workflow. It
-appears as `sports.ics` next to the others. No code changes needed.
+secret named `SPORTS_CALENDARS` with its contents, and add a matching line
+under `env:` in `.github/workflows/merge.yml`
+(`SPORTS_CALENDARS: ${{ secrets.SPORTS_CALENDARS }}`). Then run the
+workflow. It appears as `sports.ics` next to the others.
 
 **Test on the Mac.** In Terminal, in this folder:
 

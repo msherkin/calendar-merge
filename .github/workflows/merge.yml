@@ -27,7 +27,10 @@ jobs:
 
       - name: Merge calendar lists
         env:
-          CALENDAR_SECRETS: ${{ toJSON(secrets) }}
+          # One line per group. A new group needs a line here too.
+          APPOINTMENT_CALENDARS: ${{ secrets.APPOINTMENT_CALENDARS }}
+          SCHOOL_CALENDARS: ${{ secrets.SCHOOL_CALENDARS }}
+          FAMILY_CALENDARS: ${{ secrets.FAMILY_CALENDARS }}
           PUBLISH_FOLDER: ${{ secrets.PUBLISH_FOLDER }}
         run: python3 merge.py
 

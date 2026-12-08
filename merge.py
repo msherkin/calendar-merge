@@ -35,8 +35,8 @@ def find_lists():
         group = os.path.basename(path)[: -len(LIST_SUFFIX)]
         with open(path, encoding="utf-8") as f:
             lists[group] = f.read()
-    secrets = json.loads(os.environ.get("CALENDAR_SECRETS") or "{}")
-    for key, value in secrets.items():
+    # The workflow passes each <GROUP>_CALENDARS secret as its own setting.
+    for key, value in os.environ.items():
         if key.endswith(SECRET_SUFFIX) and value.strip():
             lists[key[: -len(SECRET_SUFFIX)]] = value
     return {re.sub(r"[^a-z0-9_-]", "", g.lower()): text for g, text in lists.items()}
